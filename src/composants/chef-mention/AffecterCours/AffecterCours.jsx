@@ -6,10 +6,10 @@ import {
   affecterCoursService,
   getCoursByMentionService,
   reconduireAffectationsService
-} from "./affecterService";  
+} from "./affecterService";   
+ 
 
-
-
+  
 const AffecterCours = ({ code_mention }) => {
 
   const [enseignants, setEnseignants] = useState([]);

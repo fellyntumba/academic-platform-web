@@ -333,7 +333,7 @@
 // export default EtudiantsInscrits;
 
 
-
+ 
 
 
 import React, { useState, useEffect } from "react";

@@ -5,13 +5,13 @@ import { apiFetch } from "../../accueils/apiService";
 // =====================================
 export const importEtudiantsInscrits = async (
   file,
-  promotionVersionId
+  promotionVersionId 
 ) => {
   if (!file) {
     throw new Error("Aucun fichier sélectionné.");
   }
 
-  if (
+  if ( 
     promotionVersionId === undefined ||
     promotionVersionId === null ||
     String(promotionVersionId).trim() === ""
@@ -124,7 +124,7 @@ export const inscrireEtudiantService = async ({
   return data;
 };
 
-
+ 
 // RÉCUPÉRER LA LISTE DES ETUDIANTS permettant  l'activation de leurs comptes,
 //  pour une mention spécifiée
 export const listeEtudiantsInscritsParMentionService = async ({
@@ -231,3 +231,4 @@ export const listeEtudiantsInscritsParMentionService = async ({
   }
 
 };
+ 

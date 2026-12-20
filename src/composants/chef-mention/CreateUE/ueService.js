@@ -1,7 +1,7 @@
 import { apiFetch } from "../../accueils/apiService";
 
 
-
+ 
 
 // =============================
 // CHARGER SEMESTRES PAR PROMOTION
@@ -64,12 +64,17 @@ export const createUEService = async ({
   cours,
 }) => {
 
-  const nomUeFormate = nom_ue.trim().toUpperCase();
-  const coursFormates = cours.map((c) => ({
-    ...c,
-    nom: c.nom.trim().charAt(0).toUpperCase() + c.nom.trim().slice(1).toLowerCase(),
+  const nomUeFormate = nom_ue.trim().toLowerCase().charAt(0).toUpperCase() + nom_ue.trim().toLowerCase().slice(1);
 
-  }))
+  const coursFormates = cours.map((c) => {
+    const nom = c.nom.trim().toLowerCase();
+
+      return {
+        ...c,
+        nom: nom.charAt(0).toUpperCase() + nom.slice(1)
+      };
+  });
+
   const response = await apiFetch("/administration/ue-create", {
     method: "POST",
     headers: {
@@ -105,12 +110,16 @@ export const updateUEService = async ({
   cours,
   delete_cours_ids = []
 }) => {
-      const nomUeFormate = nom_ue.trim().toUpperCase();
-      const coursFormates = cours.map((c) => ({
-        ...c,
-        nom: c.nom.trim().charAt(0).toUpperCase() + c.nom.trim().slice(1).toLowerCase(),
+      const nomUeFormate = nom_ue.trim().toLowerCase().charAt(0).toUpperCase() + nom_ue.trim().toLowerCase().slice(1);
 
-      }))
+      const coursFormates = cours.map((c) => {
+        const nom = c.nom.trim().toLowerCase();
+
+          return {
+            ...c,
+            nom: nom.charAt(0).toUpperCase() + nom.slice(1)
+          };
+      });
 
   try {
     const response = await apiFetch("/administration/ue-update", {
@@ -265,6 +274,31 @@ export const cloneUEAndCoursService = async ({ code_mention }) => {
       data.message ||
       "Erreur lors du clonage des UE et cours."
     );
+  }
+
+  return data;
+};
+
+
+ 
+// =============================
+// IMPORTER LES UE ET COURS EXCEL
+// =============================
+export const importUEEtCoursService = async (file, promotionVersionId) => {
+  const formData = new FormData();
+
+  formData.append("file", file);
+  formData.append("promotionVersionId", promotionVersionId);
+
+  const response = await apiFetch("/administration/ue-create-with-files", {
+    method: "POST",
+    body: formData,
+  });
+
+  const data = await response.json();
+
+  if (!response.ok) {
+    throw new Error(data.message || "Erreur lors de l'importation des UE et cours.");
   }
 
   return data;
